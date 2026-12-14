@@ -25,6 +25,7 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp index.html manifest.json sw.js icon-192.png icon-512.png .nojekyll _site/
+          cp sync-test.html _site/
           url='https://geo.maderaojen.me/datasets/tw-counties/releases/v1/2026-08-07.1/data.geojson'
           expected='25a1ef2fcd0c09f5dabe070fbd64490e0084cba8795c2724a9be335e2d6a183e'
           if curl --fail --location --retry 2 --max-time 60 --output /tmp/sb-counties.geojson "$url" && printf '%s  %s\n' "$expected" /tmp/sb-counties.geojson | sha256sum -c -; then
